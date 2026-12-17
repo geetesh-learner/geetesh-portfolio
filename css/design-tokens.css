@@ -1,0 +1,105 @@
+/* ==========================================================================
+   DESIGN TOKENS — Dusk (Dark) & Day / OAA (Light)
+   Classroom of the Elite OAA-inspired dossier aesthetic
+   ========================================================================== */
+
+:root,
+[data-theme="dusk"] {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --bg: #09090d;
+  --surface: rgba(13, 13, 18, 0.88);
+  --surface-strong: rgba(11, 11, 15, 0.94);
+  --surface-nav: rgba(10, 10, 14, 0.86);
+  --surface-elevated: #16161e;
+  --surface-input: rgba(8, 8, 12, 0.82);
+
+  /* Ink */
+  --text: #f5f3ef;
+  --text-secondary: #b7b3ab;
+  --text-muted: #8a8791;
+
+  /* Hairlines & frames */
+  --border: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.28);
+
+  /* Restrained crimson accent */
+  --accent: #e11d48;
+  --accent-text: #fb7185;
+  --accent-soft: rgba(225, 29, 72, 0.14);
+  --accent-border: rgba(225, 29, 72, 0.62);
+  --accent-btn-bg: rgba(225, 29, 72, 0.16);
+  --accent-btn-text: #f5f3ef;
+  --accent-btn-hover-bg: #e11d48;
+  --accent-btn-hover-text: #ffffff;
+
+  /* Background veil over hallway art */
+  --scrim-top: rgba(9, 9, 13, 0.56);
+  --scrim-mid: rgba(9, 9, 13, 0.78);
+  --scrim-bottom: rgba(9, 9, 13, 0.90);
+  --grid-color: rgba(255, 255, 255, 0.025);
+  --dusk-opacity: 1;
+  --day-opacity: 0;
+
+  /* Typography */
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1120px;
+  --nav-height: 58px;
+  --chamfer: 12px;
+  --chamfer-sm: 6px;
+
+  /* Shadows */
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-nav: 0 12px 32px rgba(0, 0, 0, 0.38);
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms;
+  --t-base: 260ms;
+  --t-slow: 480ms;
+}
+
+[data-theme="day"] {
+  color-scheme: light;
+
+  --bg: #f6f4ef;
+  --surface: rgba(250, 249, 245, 0.94);
+  --surface-strong: rgba(250, 249, 245, 0.97);
+  --surface-nav: rgba(252, 251, 248, 0.92);
+  --surface-elevated: #eeebe3;
+  --surface-input: rgba(255, 255, 255, 0.94);
+
+  --text: #111114;
+  --text-secondary: #34343b;
+  --text-muted: #474752;
+
+  --border: rgba(17, 17, 20, 0.22);
+  --border-subtle: rgba(17, 17, 20, 0.12);
+  --border-strong: rgba(17, 17, 20, 0.42);
+
+  --accent: #b91c1c;
+  --accent-text: #a51616;
+  --accent-soft: rgba(185, 28, 28, 0.09);
+  --accent-border: rgba(185, 28, 28, 0.78);
+  --accent-btn-bg: #b91c1c;
+  --accent-btn-text: #ffffff;
+  --accent-btn-hover-bg: #991b1b;
+  --accent-btn-hover-text: #ffffff;
+
+  /* Reduced veil so the sunlit anime hallway clearly shows through */
+  --scrim-top: rgba(232, 228, 220, 0.12);
+  --scrim-mid: rgba(232, 228, 220, 0.28);
+  --scrim-bottom: rgba(232, 228, 220, 0.46);
+  --grid-color: rgba(17, 17, 20, 0.055);
+  --dusk-opacity: 0;
+  --day-opacity: 1;
+
+  --shadow-card: 0 20px 50px rgba(17, 17, 20, 0.08);
+  --shadow-nav: 0 10px 28px rgba(17, 17, 20, 0.07);
+}

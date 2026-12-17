@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dusk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geetesh — Computer Science Undergrad</title>
+  <meta name="description" content="Personal portfolio of Geetesh, a first-year B.Tech student in Computer Science at Newton School of Technology, in partnership with Rishihood University.">
+  <meta name="theme-color" content="#09090d">
+
+  <!-- Apply saved theme before paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('geetesh_theme');
+        var theme = saved === 'day' ? 'day' : 'dusk';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'day') {
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#f6f4ef');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/evaluation.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+
+  <!-- Top Crimson Scroll Progress Rail -->
+  <div class="progress-rail" aria-hidden="true">
+    <div id="progress-bar" class="progress-bar"></div>
+  </div>
+
+  <!-- Fixed Hallway Background Stage (GPU layer, Dusk <-> Day crossfade) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div id="bg-parallax" class="bg-parallax">
+      <img src="assets/hallway-dusk.jpg" alt="" class="bg-img bg-img--dusk" decoding="async">
+      <img src="assets/hallway-day.jpg" alt="" class="bg-img bg-img--day" decoding="async">
+    </div>
+    <div class="bg-scrim"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Local ambient audio element (hidden if file missing / gitignored on deploy) -->
+  <audio id="ambient-audio" src="assets/audio/Portfolio%20Audio.mp3" preload="metadata" loop></audio>
+
+  <!-- Floating Chamfered Navigation Bar -->
+  <header class="nav-wrap">
+    <div class="chamfer nav-shell">
+      <div class="chamfer-inner">
+        <nav class="nav-bar" aria-label="Main navigation">
+          <a href="#hero" class="nav-brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">Geetesh</span>
+            <span class="brand-meta">[SEM 01 · NST]</span>
+          </a>
+
+          <div class="nav-right">
+            <ul class="nav-links">
+              <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+              <li><a href="#focus" class="nav-link" data-section="focus">Focus</a></li>
+              <li><a href="#project" class="nav-link" data-section="project">Project</a></li>
+              <li><a href="#evaluation" class="nav-link" data-section="evaluation">Feedback</a></li>
+              <li><a href="https://github.com/geetesh-learner" target="_blank" rel="noopener noreferrer" class="nav-link nav-github">GitHub ↗</a></li>
+            </ul>
+
+            <div class="nav-controls">
+              <button
+                id="audio-toggle"
+                class="icon-btn"
+                type="button"
+                aria-label="Play ambient audio"
+                aria-pressed="false"
+                title="Play ambient audio"
+              >
+                <svg class="audio-sigil" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon class="sigil-halo" points="12,2.5 21.5,12 12,21.5 2.5,12"></polygon>
+                  <polygon class="sigil-frame" points="12,2.5 21.5,12 12,21.5 2.5,12"></polygon>
+                  <line class="sigil-flat" x1="6.5" y1="12" x2="17.5" y2="12"></line>
+                  <circle class="sigil-core" cx="12" cy="12" r="1.45"></circle>
+                  <path class="sigil-wave" d="M5.5 12 L8 12 L9.7 8.1 L12 15.9 L14.3 7.6 L16 12 L18.5 12"></path>
+                </svg>
+              </button>
+
+              <button
+                id="theme-toggle"
+                class="icon-btn"
+                type="button"
+                aria-label="Switch to Day mode"
+                title="Switch to Day mode"
+              ></button>
+
+              <button
+                id="menu-toggle"
+                class="icon-btn menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="4" y1="8" x2="20" y2="8"></line>
+                  <line x1="4" y1="16" x2="20" y2="16"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+          <a href="#about" data-section="about"><span>About</span><span>01</span></a>
+          <a href="#focus" data-section="focus"><span>Focus</span><span>02</span></a>
+          <a href="#project" data-section="project"><span>Project</span><span>03</span></a>
+          <a href="#evaluation" data-section="evaluation"><span>Feedback</span><span>04</span></a>
+          <a href="https://github.com/geetesh-learner" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PROLOGUE — HERO -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="chamfer chamfer-accent hero-card reveal is-visible">
+          <div class="chamfer-inner hero-card-inner">
+            <p class="hero-eyebrow">
+              <span>Prologue // <strong>Computer Science Undergrad · NST</strong></span>
+            </p>
+
+            <h1 class="hero-title">Still learning<br>what I can.</h1>
+
+            <p class="hero-subtext">
+              The best part of the future is that you don’t know what it holds until you get there — and it’s still something that belongs to you.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#project" class="btn-chamfer">
+                <span class="btn-chamfer-inner">View Project</span>
+              </a>
+              <a href="#evaluation" class="text-link">
+                <span>Peer Evaluation</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <p class="hero-meta">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Sonipat, India · Status: In Progress</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I — ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="act-header reveal">
+          <span class="act-eyebrow">Act I — About</span>
+          <span class="act-index">[01 / 04]</span>
+        </div>
+
+        <div class="chamfer chamfer-accent reveal">
+          <div class="chamfer-inner about-grid">
+            <div class="about-left">
+              <h2 class="about-heading">Understanding software end to end.</h2>
+              <ul class="dossier-meta-list">
+                <li>
+                  <span class="meta-key">Location</span>
+                  <span class="meta-val">Sonipat, Haryana, India</span>
+                </li>
+                <li>
+                  <span class="meta-key">Stage</span>
+                  <span class="meta-val">Semester 1 / Year 1</span>
+                </li>
+                <li>
+                  <span class="meta-key">Updated</span>
+                  <span class="meta-val">02-11-2026</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="about-right">
+              <p>
+                I’m a first-year B.Tech student in Computer Science at Newton School of Technology, in partnership with Rishihood University.
+              </p>
+              <p>
+                My current learning focuses on Python, programming fundamentals, Git and GitHub, and the foundations of web development. Alongside coursework, I’ve explored building a local AI chat prototype using Streamlit, Ollama, and a Gemma model.
+              </p>
+              <p>
+                I enjoy understanding the reasoning behind implementation decisions—how components communicate, how data moves through an application, and how to keep a project understandable and maintainable through academic work, hackathon projects, and independent exploration.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II — FOCUS -->
+    <section id="focus" class="section">
+      <div class="container">
+        <div class="act-header reveal">
+          <span class="act-eyebrow">Act II — Focus</span>
+          <span class="act-index">[02 / 04]</span>
+        </div>
+
+        <h2 class="act-title reveal">Areas of active study.</h2>
+        <p class="act-subtitle reveal">
+          No inflated skill bars — only what I am genuinely learning and exploring.
+        </p>
+
+        <div class="chamfer reveal">
+          <div class="chamfer-inner">
+            <ul class="focus-list">
+              <li class="focus-row">
+                <span class="focus-num">01</span>
+                <span class="focus-name">Software engineering</span>
+                <span class="focus-desc">Programming fundamentals, application architecture, debugging, and building complete projects.</span>
+                <span class="status-chip status-chip--active">Building</span>
+              </li>
+              <li class="focus-row">
+                <span class="focus-num">02</span>
+                <span class="focus-name">Python</span>
+                <span class="focus-desc">Foundational programming and problem-solving.</span>
+                <span class="status-chip">Foundations</span>
+              </li>
+              <li class="focus-row">
+                <span class="focus-num">03</span>
+                <span class="focus-name">Web development</span>
+                <span class="focus-desc">HTML, CSS, JavaScript, and the frontend / backend relationship.</span>
+                <span class="status-chip">Learning</span>
+              </li>
+              <li class="focus-row">
+                <span class="focus-num">04</span>
+                <span class="focus-name">Artificial intelligence</span>
+                <span class="focus-desc">AI-assisted applications, local inference, and practical integration — exploration, not ML expertise.</span>
+                <span class="status-chip status-chip--active">Exploring</span>
+              </li>
+              <li class="focus-row">
+                <span class="focus-num">05</span>
+                <span class="focus-name">Open source</span>
+                <span class="focus-desc">Learning collaborative development workflows and preparing to make meaningful contributions.</span>
+                <span class="status-chip">Preparing</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III — PROJECT -->
+    <section id="project" class="section">
+      <div class="container">
+        <div class="act-header reveal">
+          <span class="act-eyebrow">Act III — Project</span>
+          <span class="act-index">[03 / 04]</span>
+        </div>
+
+        <div class="chamfer chamfer-accent reveal">
+          <div class="chamfer-inner project-inner">
+            <span class="project-badge">Exploration / Prototype</span>
+            <h2 class="project-title">Local AI Chat Prototype</h2>
+            <p class="project-summary">
+              Prototype exploring how a local model integrates with a simple web interface to run AI-assisted workflows locally, focusing on how components communicate and how data moves through an application.
+            </p>
+
+            <p class="flow-label">Component Flow — click a node to inspect its role</p>
+            <div class="flow-row" role="tablist" aria-label="Prototype component flow">
+              <button type="button" class="flow-node is-active" role="tab" aria-selected="true" data-node="streamlit">
+                Streamlit UI
+              </button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" role="tab" aria-selected="false" data-node="ollama">
+                Ollama
+              </button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button type="button" class="flow-node" role="tab" aria-selected="false" data-node="gemma">
+                Gemma Model
+              </button>
+            </div>
+
+            <div id="flow-detail" class="flow-detail" aria-live="polite">
+              <strong id="flow-detail-title">Streamlit UI</strong>
+              <span id="flow-detail-text">Web interface layer for entering prompts and displaying responses while keeping the prototype simple and inspectable.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV — EVALUATION (Structured Feedback, No Free-Text Box) -->
+    <section id="evaluation" class="section">
+      <div class="container">
+        <div class="act-header reveal">
+          <span class="act-eyebrow">Act IV — Evaluation</span>
+          <span class="act-index">[04 / 04]</span>
+        </div>
+
+        <div class="chamfer reveal">
+          <div class="chamfer-inner eval-inner">
+            <div class="eval-top">
+              <h2 class="eval-title">Peer Evaluation</h2>
+              <span class="act-index">Structured · 15 sec</span>
+            </div>
+
+            <form id="eval-form" class="eval-form" novalidate>
+              <div class="eval-row-identity">
+                <div class="eval-field">
+                  <label for="eval-name" class="eval-label">Your Name <span class="req">*</span></label>
+                  <input
+                    id="eval-name"
+                    class="eval-input"
+                    type="text"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required
+                  >
+                </div>
+
+                <div class="eval-field">
+                  <span class="eval-label">Who You Are</span>
+                  <div class="option-group" role="radiogroup" aria-label="Visitor role">
+                    <button type="button" class="option-btn" role="radio" data-role="Recruiter" aria-checked="false">Recruiter</button>
+                    <button type="button" class="option-btn" role="radio" data-role="Engineer / Mentor" aria-checked="false">Engineer / Mentor</button>
+                    <button type="button" class="option-btn" role="radio" data-role="Student / Peer" aria-checked="false">Student / Peer</button>
+                    <button type="button" class="option-btn" role="radio" data-role="Visitor" aria-checked="false">Visitor</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="eval-field">
+                <span class="eval-label">Rating (1–10) <span class="req">*</span></span>
+                <div class="rating-grid" role="radiogroup" aria-label="Rating out of 10">
+                  <button type="button" class="rating-box" role="radio" data-score="1" aria-checked="false">1</button>
+                  <button type="button" class="rating-box" role="radio" data-score="2" aria-checked="false">2</button>
+                  <button type="button" class="rating-box" role="radio" data-score="3" aria-checked="false">3</button>
+                  <button type="button" class="rating-box" role="radio" data-score="4" aria-checked="false">4</button>
+                  <button type="button" class="rating-box" role="radio" data-score="5" aria-checked="false">5</button>
+                  <button type="button" class="rating-box" role="radio" data-score="6" aria-checked="false">6</button>
+                  <button type="button" class="rating-box" role="radio" data-score="7" aria-checked="false">7</button>
+                  <button type="button" class="rating-box" role="radio" data-score="8" aria-checked="false">8</button>
+                  <button type="button" class="rating-box" role="radio" data-score="9" aria-checked="false">9</button>
+                  <button type="button" class="rating-box" role="radio" data-score="10" aria-checked="false">10</button>
+                </div>
+                <span id="rating-hint" class="rating-hint">Select a score from 1 to 10.</span>
+              </div>
+
+              <div class="eval-field">
+                <span class="eval-label">What Stood Out? (Select any)</span>
+                <div class="option-group" role="group" aria-label="What stood out">
+                  <button type="button" class="option-btn" data-tag="Clear &amp; Honest" aria-pressed="false">Clear &amp; Honest</button>
+                  <button type="button" class="option-btn" data-tag="Clean Design" aria-pressed="false">Clean Design</button>
+                  <button type="button" class="option-btn" data-tag="Smooth Scroll" aria-pressed="false">Smooth Scroll</button>
+                  <button type="button" class="option-btn" data-tag="Easy to Navigate" aria-pressed="false">Easy to Navigate</button>
+                  <button type="button" class="option-btn" data-tag="Needs More Projects" aria-pressed="false">Needs More Projects</button>
+                  <button type="button" class="option-btn" data-tag="Needs Live Demos" aria-pressed="false">Needs Live Demos</button>
+                </div>
+              </div>
+
+              <div class="eval-field">
+                <span class="eval-label">What Should I Build Next? (Optional)</span>
+                <div class="option-group" role="radiogroup" aria-label="Next priority">
+                  <button type="button" class="option-btn" role="radio" data-next="More real projects" aria-checked="false">More real projects</button>
+                  <button type="button" class="option-btn" role="radio" data-next="Live demos" aria-checked="false">Live demos</button>
+                  <button type="button" class="option-btn" role="radio" data-next="Open-source work" aria-checked="false">Open-source work</button>
+                  <button type="button" class="option-btn" role="radio" data-next="Technical notes" aria-checked="false">Technical notes</button>
+                </div>
+              </div>
+
+              <div class="eval-error" id="eval-error" role="alert"></div>
+
+              <div class="eval-actions">
+                <button type="submit" class="btn-chamfer">
+                  <span class="btn-chamfer-inner">Submit Evaluation →</span>
+                </button>
+                <span class="eval-note">Saved locally in your browser (not sent to a server).</span>
+              </div>
+            </form>
+
+            <!-- Confirmation Receipt -->
+            <div id="eval-receipt" class="receipt" aria-live="polite">
+              <div class="receipt-head">
+                <span class="stamp">Recorded</span>
+                <span class="eval-note">Evaluation saved to this browser’s local storage</span>
+              </div>
+
+              <ul id="receipt-rows" class="receipt-rows"></ul>
+
+              <div class="receipt-actions">
+                <button id="copy-eval-btn" type="button" class="btn-chamfer">
+                  <span class="btn-chamfer-inner">Copy Summary</span>
+                </button>
+                <button id="reset-eval-btn" type="button" class="btn-chamfer btn-chamfer--ghost">
+                  <span class="btn-chamfer-inner">Edit / Submit Another</span>
+                </button>
+                <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="footer-name">GEETESH</span>
+        <span>· Sonipat, Haryana, India</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/geetesh-learner" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub ↗</a>
+        <span>Last updated: 02-11-2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
